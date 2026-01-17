@@ -1,0 +1,47 @@
+{% extends 'oneworld/layout.html' %}
+  
+  {% load static %}
+
+  {% block title %} Login {% endblock %}
+
+  {% block stylesheet %} <link href="{% static 'oneworld/login.css' %}" rel="stylesheet"> {% endblock %}
+
+  {% block scripts %}
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const pass_input = document.getElementById("password-input");
+          const pass_button = document.getElementById("password-button");
+          var my_type = "password";
+          pass_button.addEventListener("click", () => {
+          if (my_type === "password") {
+            pass_input.type = "text";
+            pass_button.innerText = "Hide";
+            my_type = "text";
+          } else if (my_type === "text") {
+            pass_input.type = "password";
+            pass_button.innerText = "Show";
+            my_type = "password";
+          }});
+        })
+      </script>
+    {% endblock %}
+
+    {% block content %}
+      <div style = "text-align: center;">
+      {% if user.is_authenticated %}
+        <h2 class = "with-top-margin"> Sorry, you're already logged in! </h2>
+        <a class = "btn bg-primary btn-dark" href = "{% url 'logout' %}"> Logout </a>
+      {% else %}
+        <h1 style = "margin-top: 20px;">Login</h1>
+        <form method = "POST" action = "{% url 'login' %}">
+          {% csrf_token %}
+          <p class = "with-top-margin">Username:</p>
+          <input type="text" placeholder="User Here..." size = "26" name = "username"><br>
+          <p class = "with-top-margin">Password:</p>
+          <input type="password" placeholder="Pass Here..." id = "password-input" name = "password"> <button type = "button" id = "password-button">  Show </button> <br>
+          <input type = "reset" value="Reset" class = "with-top-margin" id = "submit">
+          <input type = "submit" value="Log In" class = "with-top-margin">
+        </form>
+      {% endif %}
+      </div>
+    {% endblock %}

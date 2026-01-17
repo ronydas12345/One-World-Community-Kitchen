@@ -1,0 +1,69 @@
+{% extends 'oneworld/layout.html' %}
+
+    {% load static %}
+
+    {% block title %} My Enrollments {% endblock %}
+
+    {% block stylesheet %} <link href = "{% static 'oneworld/login.css' %}" rel = "stylesheet"> {% endblock %}
+
+    {% block scripts %} 
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const checkbox = document.getElementById("checkbox-delivery")
+            const form = document.getElementById("delivery-form")
+            if (checkbox.clicked == true) {
+                form.submit();
+            }
+        })
+    </script>
+    {% endblock %}
+
+    {% block content %}
+    {% if enrollments %}
+        <div style = "margin-top: 10px;">
+            <h1> My Enrollments </h1>
+            <p> List of all your volunteer enrollments </p>
+        </div>
+
+        <table class = "table table-striped table-hover table-responsive" style = "margin-top: 10px;">
+            <tr scope = "row">
+                <th scope = "col"> Name </th>
+                <th scope = "col"> Time </th>
+                <th scope = "col"> Your Status </th>
+                <th scope = "col"> Type </th>
+                <th scope = "col"> Event </th>
+                <th scope = "col"> Completion </th>
+            </tr>
+            {% for enrollment in enrollments %}
+                <tr scope = "row">
+                    <td> {{ enrollment.event.title }} </td>
+                    <td> {{ enrollment.event.timestamp }} </td>
+                    <td> {{ enrollment.status }} </td>
+                    <td> {{ enrollment.my_type }} </td>
+                    <td> <a href = "{% url 'event_details' enrollment.event.id %}" style = "text-align: center; padding-bottom: 7px; padding-top: 2px; padding-left: 12px; padding-right: 12px;" class = "btn btn-dark bg-primary"> <svg xmlns = "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class = "bi bi-calendar" viewBox = "0 0 16 16">
+                        <path d = "M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                    </svg> </a> </td>
+                    <td>
+                        {% if enrollment.my_type == "Delivery" %}
+                            {% if enrollment.completion == False %}
+                                <form action = "{% url 'apply_delivery' %}" method = "POST" id = "delivery-form">
+                                    <input type = "hidden" value = "{{ enrollment.id }}">
+                                    <input type = "checkbox" class = "form-check-input" id = "checkbox-delivery">
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <p> N/A </p>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+
+        {% else %}
+            <div style = "margin-top: 10px;">
+                <h1> No enrollments yet! </h1>
+                <p> Find one <a href = "{% url 'calendar' %}">here</a>. </p>
+            </div>    
+        {% endif %}
+
+
+    {% endblock %}

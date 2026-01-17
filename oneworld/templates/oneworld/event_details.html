@@ -1,0 +1,48 @@
+{% extends 'oneworld/layout.html' %}
+
+    {% load static %}
+
+    {% block title %} {{ event.title }} {% endblock %}
+
+    {% block stylesheet %} <link href="{% static 'oneworld/login.css' %}" rel="stylesheet"> {% endblock %}
+
+    {% block content %}
+        <h1 class = "with-top-margin"> {{ event.title }} </h1> <br>
+
+        <ul>
+            <li> <p> Address: {{ event.address }} </p> </li>
+            <li> <p> Time: {{ event.timestamp }} </p> </li>
+            <li> <p> End Time: {{ event.end_time }} </p> </li>
+            <li> <p> Event Type: {{ event.event_type }} </p> </li> <br>
+
+            {% if status == "" %}
+                <!-- No status -->
+            {% else %}
+                <li> <p> Your Status: {{ status }} </p> </li>
+            {% endif %}
+        </ul>
+        {% if status == "" or status == "Cancelled" %}
+            <form method = "POST" action = "{% url 'apply_enrollment' %}" style="float: left">
+                {% csrf_token %}
+                <input type = "hidden" value = "{{ event.id }}">
+                <input type = "submit" class = "btn bg-primary btn-dark" value = "Volunteer"> <br>
+
+                <select name = "type" id = "type" style = "margin-top: 10px">
+                    <option value = "1"> Cook </option>
+                    <option value = "2"> Deliver </option>
+                </select>
+
+            </form>
+
+        {% elif status == "Confirmed" or status == "In Line" %}
+            <form method = "POST" action = "{% url 'cancel_enrollment' %}" style="float: left">
+                {% csrf_token %}
+                <input type = "hidden" value = "{{ event.id }}">
+                <input type = "submit" class = "btn bg-danger btn-dark" value = "Cancel">
+            </form>
+        {% endif %}
+        
+        {{ message }}
+        <a href = "{% url 'donate_by_id' event.id %}" class = "btn btn-success" style = "float: middle; margin-left: 10px;"> Donate </a>
+    
+    {% endblock %}

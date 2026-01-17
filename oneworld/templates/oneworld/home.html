@@ -1,0 +1,96 @@
+{% extends 'oneworld/layout.html' %}
+
+    {% load static %}
+
+    {% block title %} OneWorld Home {% endblock %}
+
+    {% block stylesheet %} <link href="{% static 'oneworld/home.css' %}" rel="stylesheet"> {% endblock %}
+
+    {% block content %}
+        <style>
+            .image-banner {
+                position: relative;
+            }
+            .header-tag {
+                float: left;
+                position: absolute;
+                left: 75px;
+                top: 115px;
+                z-index: 1000;
+                padding: 5px;
+            }
+        </style>
+
+        <p style = "margin-bottom: 59px"></p>
+        <section>
+            <img src = "{% static 'oneworld/header-volunteer.jpg' %}" class = "image-banner">
+            <div style = "background-color: #52672B;" class = "header-tag">
+                <h4 style = "color: white; margin-left: 20px; margin-top: 20px;"> Your Gift = Healthier Families </h4>
+                <p style = "color: white; margin-left: 20px; margin-right: 20px;">
+                    Help put meals on the table today and make a <br>
+                    lasting impact for the health of children, <br>
+                    seniors and families across Texas. Every $25 <br>
+                    you give can feed a family of three for one week!
+                </p>
+                <div style = "text-align: center;">
+                    <a href = "{% url 'donate' %}" class = "btn btn-dark bg-warning" style = "margin-bottom: 20px;"> Give Now </a>
+                </div>
+            </div>
+        </section>
+        
+        <section class = "row g-3 g-md-5 mb-5 pb-5 justify-content-center container" style = "margin-left: 10%; margin-top: 0.01px;">
+            <div class = "col-lg-6 py-lg-4 pe-lg-5" style = "text-align: center"> 
+                <h3 class = "fw-semibold"> In need? </h3>
+                <p class = "pe-lg-5"> We believe your budget shouldn't be a barrier to eating right. Our friendly, professional partners are here to give you free food help - whether it's healthy food, applying for government programs or nutrition education classes. </p>
+                <a class = "btn btn-dark bg-primary" href = "{% url 'request' %}"> Get Help </a>
+            </div>
+
+            <div class = "col-lg-6 py-lg-4 ps-lg-5 border-lg-start" style = "text-align: center"> 
+                <h3 class = "fw-semibold"> Want to help? </h3>
+                <p class = "pe-lg-5"> For hardworking families, it can be hard to make ends meet without some help. Your support today provides that helping hand. Now more than ever, it is vital to come together to provide the sustained support to our neighbors in need. </p>
+                <a class = "btn btn-dark bg-primary" href = "{% url 'donate' %}"> Give Help </a>
+            </div>
+        </section>
+
+        <section>
+            <div style = "text-align: center;">
+                <div style = "margin-right: 25%; margin-left: 25%;">
+                    <h3 style = "margin-top: 40px;" class = "fw-semibold"> Why OneWorld? </h3>
+                    <p style = "margin-top: 10px; margin-bottom: 30px;">
+                        One silver lining emanating from back-to-back crises in today's world is people's incredible <br>
+                        generosity and extending a helping hand, whether through donating money, time, or spiritual <br>
+                        support. People in need have a ray of shine by way of abundant supply of volunteers and donors <br> 
+                        who wish to go above and beyond. OneWorld Community Kitchen's (OWCK) goal is to provide <br>
+                        food to anyone in need in the Austin, TX area and go as far beyond. We don't expect the hungry <br>
+                        to be able to come to us every day. Instead, we run a volunteer run delivery service to deliver <br>
+                        freshly cooked meals where they matter. While we have a small group of full-time workers, the <br>
+                        movement can't do much without your help. Come work with us to make this world a better place. <br>
+                    </p>
+
+                    <h3 style = "margin-top: 50px;" class = "fw-semibold"> Learn More </h3>
+                    <p style = "margin-bottom: 20px; margin-top: 10px;">
+                        Thanks to a thriving business sector and unparalleled economic development, Texas is among the fastest growing regions 
+                        in the nation. But amid this growth and prosperity, many of our neighbors are being left behind. The rising cost of 
+                        housing, utilities, transportation and healthcare leaves many of our neighbors to make impossible choices and painful 
+                        sacrifices. Two-thirds of the people we serve say they had to choose between buying food and paying for housing in the 
+                        past year. Eighty percent say they had to choose between food and medicine. Hunger affects people from all walks of 
+                        life. Working families, retired seniors on fixed incomes, grandparents with custody of grandchildren, the chronically 
+                        ill and the disabled all turn to the Food Bank for help in emergencies or as part of their regular meal planning. 
+                        As we work together to ensure all these people get the nutritious food they need, we're counting on you to help 
+                        educate the community and dispel myths about hunger around us. Please share your knowledge with others.
+                    </p>
+                </div>
+
+                <img src = "{% static 'oneworld/hunger-around-us.jpg' %}">
+
+                <div style = "margin-top: 30px; margin-left: 25%; margin-right: 25%;">
+                    <p> <a href="https://www.feedingamerica.org/sites/default/files/2020-04/Brief_Impact%20of%20Covid%20on%20Food%20Insecurity%204.22%20%28002%29.pdf"><strong>Hunger &amp; Poverty in the USA | Map the Meal Gap</strong></a><br> Food insecurity exists in every county and congressional district in the country. But not everyone struggling with hunger qualifies for federal nutrition assistance. Learn more about local food insecurity and the food banks in your community by exploring data from Feeding America's annual Map the Meal Gap project.</p>
+                    <p> <a href="https://map.feedingamerica.org/"> <strong> Map the Meal Gap 2019 Central Texas Food Insecurity Data </strong> </a> <br> provides food insecurity estimates, food price variations and food budget shortfalls at the county and congressional district level. The study examines the relationship among known factors that impact hunger including poverty, unemployment, food prices and access to federal assistance programs. This study is conducted annually by Feeding America.</p>
+                    <p> <a href="https://map.feedingamerica.org/county/2019/child"> <strong> Map the Meal Gap 2019 Central Texas Child Food Insecurity Data </strong> </a> <br> provides child food insecurity estimates, food price variations and food budget shortfalls at the county and congressional district level. The study examines the relationship among known factors that impact hunger including poverty, unemployment, food prices and access to federal assistance programs. This study is conducted annually by Feeding America.</p>
+                    <p> <strong> <a href="http://www.hungeratlas.org" target = "_blank"> Texas Hunger Atlas</a></strong>, created by Feeding Texas, details the extent of hunger in every Texas county and the specific resources available locally to help families meet their food needs.</p>
+                    <p> <strong> <a href="http://www.feedingtexas.org/learn/communities/snapshot-texas/" target="_blank"> SNAPshot Texas</a></strong> created by Feeding Texas, provides details about who gets help from SNAP (food stamps), and the families at risk of hunger. Simply type in your zip code to learn about hunger in your community.</p>
+                </div>
+            </div>
+        </section>
+
+    {% endblock %}

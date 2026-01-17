@@ -1,0 +1,75 @@
+{% extends 'oneworld/layout.html' %}
+
+  {% load static %}
+
+  {% block title %} Register {% endblock %}
+
+  {% block stylesheet %} <link href="{% static 'oneworld/login.css' %}" rel="stylesheet"> {% endblock %}
+    
+  {% block scripts %}  
+  <script>
+      // Finish Next Session
+      document.addEventListener("DOMContentLoaded", () => {
+        const pass_input = document.getElementById("password-input");
+        const pass_button = document.getElementById("password-button");
+        const pass_input_2 = document.getElementById("password-input-2");
+        const pass_button_2 = document.getElementById("password-button-2");
+        var my_type = "password";
+        pass_button.addEventListener("click", () => {
+          if (my_type === "password") {
+            pass_input.type = "text";
+            pass_button.innerText = "Hide";
+
+            pass_input_2.type = "text";
+            pass_button_2.innerText = "Hide";
+
+            my_type = "text";
+        } else if (my_type === "text") {
+            pass_input.type = "password";
+            pass_button.innerText = "Show";
+
+            pass_input_2.type = "password";
+            pass_button_2.innerText = "Show";
+            my_type = "password";
+        }})
+        pass_button_2.addEventListener("click", () => {
+          if (my_type === "password") {
+            pass_input.type = "text";
+            pass_button.innerText = "Hide";
+
+            pass_input_2.type = "text";
+            pass_button_2.innerText = "Hide";
+
+            my_type = "text";
+        } else if (my_type === "text") {
+            pass_input.type = "password";
+            pass_button.innerText = "Show";
+
+            pass_input_2.type = "password";
+            pass_button_2.innerText = "Show";
+            my_type = "password";
+        }})})
+    </script>
+  {% endblock %}
+  
+  {% block content %}
+    <h1 style = "margin-top: 20px; text-align: center;">Sign Up</h1>
+    <form method = "POST" action = "{% url 'signup' %}">
+      {% csrf_token %}
+      <div class = "container" style = "text-align: center;">
+        <p class = "with-top-margin">Email:</p>
+        <input type="email" placeholder="email@example.com" size = "35" style = "background-image: none;" name = "email"><br>
+        <p class = "with-top-margin">Username:</p>
+        <input type="text" placeholder="User Here..." size = "35" name = "username"><br>
+        <p class = "with-top-margin">Password:</p>
+        <input type="password" placeholder="Pass Here..." id = "password-input" size = "29" name = "password"> <button id = "password-button" type = "button">Show</button> <br>
+        <p class = "with-top-margin">Confirm Password:</p>
+        <input type="password" placeholder="Pass Here..." id = "password-input-2" size = "29"  name = "confirmation"> <button id = "password-button-2" type = "button"> Show </button> <br>
+        <input type = "reset" value="Reset" class = "with-top-margin" id = "submit">
+        <input type = "submit" value="Sign Up" class = "with-top-margin" id = "submit">
+      </div>
+    </form>
+    <div id = "promotion-banner" class = "d-flex justify-content-center bg-warning">
+      <h1 style = "margin-bottom: 10px; color: white;">This Fall, Our Sponsors will Donate $5 for every new Sign Up!</h1>
+    </div>
+  {% endblock %}

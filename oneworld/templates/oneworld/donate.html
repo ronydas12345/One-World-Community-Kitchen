@@ -1,0 +1,110 @@
+{% extends 'oneworld/layout.html' %}
+
+    {% load static %}
+
+    {% block title %} Donate {% endblock %}
+
+    {% block stylesheet %} <link href="{% static 'oneworld/login.css' %}" rel="stylesheet"> {% endblock %}
+
+    {% block scripts %} 
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const support_field = document.getElementById("support_no")
+                const qty = document.getElementById("qty")
+                const item = document.getElementById("item")
+                console.log(support_field)
+                console.log(qty.value)
+                console.log(item.value)
+
+                item.onchange = () => {
+                    if (item.value === 1) and ((qty.value !== 0), or (qty.value !== "")); {
+                        if (qty.value !== 0) or (qty.value !== ""); {
+                            support_field.style.display = "block"
+                        }
+                    }
+
+                    console.log(qty.value)
+                }
+
+                qty.onchange = () => {
+                    support_field.innerText = `You're helping provide ${qty.innerText * 4} meals!`
+                }
+            })
+
+        </script>
+
+    {% endblock %}
+
+    {% block content %}
+        <style>
+            .bg {
+                position: relative;
+                left: 50px;
+            }
+
+            .main-content {
+                float: left;
+                position: absolute;
+                left: 0px;
+                top: 59px;
+                z-index: 1000;
+                padding: 5px;
+                background-color: white;
+            }
+
+            #support_no {
+                background-color: #90EE90;
+                border-color: #159947;
+                border-width: 2px;
+                border-style: solid;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                padding-left: 10px;
+                color: #159947;
+            }
+        </style>
+
+        <img src = "{% static 'oneworld/donate_bg.png' %}" class = "bg">
+
+        <div class = "main-content">
+            <section style = "background-color: white;">
+                <h1 style = "margin-top: 30px;"> Donate </h1>
+
+                <h4 style = "margin-top: 20px;"> Your Donation today makes a difference </h4>
+                <p style = "margin-right: 10x;">
+                    Every dollar donated equals 4 meals—that means a donation of just $30 can help create 120 meals! <br>
+                    For hardworking families, it can be hard to make ends meet without some help. Your support today <br>
+                    provides that helping hand. Now more than ever, it is vital to come together to provide the sustained <br>
+                    support our neighbors in need. Your gift today helps ensure our shelves are stocked now, in times of <br>
+                    crisis, and all year long.
+                </p>
+
+                <h4 style = "margin-top: 20px;"> Where does your donation go? </h4>
+                <p style = "margin-right: 10x; margin-bottom: 35px;">
+                    Your donation goes directly where it's needed most and helps us serve Texans at risk of hunger. <br>
+                    Whether it is your money, food, or time, it goes towards the process of storing food, transporting <br>
+                    food, making sure our food is healthy, and landing it in the plates of the hungry. Most importantly, <br>
+                    your donation supports our cause - feeding the bodies and souls of those in need. <br>
+                </p>
+            </section>
+
+            <form method = "POST" action = "{% url 'donate' %}">
+                {% csrf_token %}
+
+                <input type = "hidden" value = "{{ event_id }}" name = "event_id">
+
+                <p class = "with-top-margin"> Item Name: &nbsp; 
+                <select name = "item_id" id = "item"> 
+                    {% for item in items %}
+                        <option value = "{{ item.id }}"> {{ item.name }} ({{ item.unit }}) </option>
+                    {% endfor %}
+                </select> </p> <br>
+
+                <p> Quantity: &nbsp; <input type = "number" id = "qty" size = "10" name = "item_qty"> </p>
+
+                <div id = "support_no"> </div>
+
+                <input type = "submit" value = "Make My Gift" class = "with-top-margin btn btn-dark bg-success" style = "margin-bottom: 10%;"> 
+            </form>
+        </div>
+    {% endblock %}

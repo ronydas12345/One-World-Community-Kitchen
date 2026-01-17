@@ -1,0 +1,21 @@
+{% extends 'oneworld/layout.html' %}
+
+    {% load static %}
+
+    {% block title %} Calendar {% endblock %}
+
+    {% block stylesheet %} 
+        <link href="{% static 'oneworld/login.css' %}" rel="stylesheet"> 
+        <link href="{% static 'oneworld/calendar.css' %}" rel="stylesheet">
+    {% endblock %}
+
+    {% block content %}
+        <div style = "text-align: center; margin-top: 10px;">
+            <h1> Calendar </h1>
+            <p> Upcoming events for the month. Click on an event link see how you can help. </p>
+        </div>
+
+
+        {{ cal | safe }} <!-- calendar w/ no scripts -->
+
+    {% endblock %}

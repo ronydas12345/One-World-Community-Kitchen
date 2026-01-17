@@ -1,0 +1,35 @@
+#temp-banner {background-color: #7532F9; width: 100%;}
+
+.not-centered {text-align: left;}
+
+.with-top-margin {margin-top: 15px;}
+
+#nav-a {color: rgb(232, 216, 255); font-size: large; text-decoration: none; vertical-align: middle;}
+
+#nav-a:hover {color: white; transition: 0.5s}
+
+#password-button {width: 49.7px;}
+
+#password-button-2 {width: 49.7px;}
+
+#promotion-banner {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 100%
+}
+
+/* Anti-Lastpass Styling */
+input {
+    background-image: none !important;
+    background-attachment: none !important;
+    border: 1px solid #ABADB3 !important;
+    border-radius: 3px;
+}
+
+button {
+    background-image: none !important;
+    background-attachment: none !important;
+    border: 1px solid #ABADB3 !important;
+    border-radius: 3px;
+}

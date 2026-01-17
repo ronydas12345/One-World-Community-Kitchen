@@ -1,0 +1,48 @@
+#temp-banner {
+    background-color: #7532F9; 
+    width: 100%; 
+    position: fixed;
+}
+
+#social-media {
+    background-color: #ABADB3; 
+    width: 100%; 
+    position: fixed; 
+    bottom: 0;
+}
+
+.with-top-margin {margin-top: 15px;}
+
+#nav-a {
+    color: rgb(232, 216, 255); 
+    font-size: large;
+    text-decoration: none;
+    vertical-align: middle;}
+
+#nav-a:hover {
+    color: white; 
+    transition: 0.5s}
+
+#flexbox-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+
+}
+
+/* Anti-Lastpass Styling */
+input {
+    background-image: none !important;
+    background-attachment: none !important;
+    padding-right: 0 !important;
+    border: 1px solid #ABADB3 !important;
+    border-radius: 3px;
+}
+
+button {
+    background-image: none !important;
+    background-attachment: none !important;
+    border: 1px solid #ABADB3 !important;
+    border-radius: 3px;
+}

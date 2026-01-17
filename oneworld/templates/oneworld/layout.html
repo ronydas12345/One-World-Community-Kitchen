@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> {% block title %} OneWorld {% endblock %} </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+
+    {% block stylesheet %} {% endblock %}
+
+    {% block scripts %} {% endblock %}
+</head>
+
+<body> <!-- fix -->
+    <div>
+        <nav class="navbar navbar-expand-lg navbar-dark bd-navbar sticky-top" id="temp-banner">
+            <div class="container-fluid">
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    {% if user.is_authenticated %}
+                        <a class="navbar-brand" href="{% url 'home' %}"> <img src="{% static 'oneworld/oneworld.png' %}"
+                            alt="OneWorld Logo" width="30" height="30"> </a>
+                        <p class="nav-item" style = "color: white;"> You are signed in as {{ user.username }} </p>
+                        <ul class="navbar-nav">
+                            <li class = "nav-item"> <a class = "nav-link" href = "{% url 'logout' %}"> Log Out </a> </li>
+                        </ul>
+                    {% else %}
+                        <a class="navbar-brand" href="{% url 'home' %}"> <img src="{% static 'oneworld/oneworld.png' %}"
+                            alt="OneWorld Logo" width="30" height="30"> </a>
+                        <a class="navbar-brand" href="{% url 'home' %}">OneWorld</a>
+                    <ul class="navbar-nav">
+                        <!-- if statement for each url -->
+                        {% if request.path == "/" %}
+                            <li class="nav-item"> <b> <a class="nav-link" style="color: white"> Home </a> </b> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'signup' %}"> Sign Up </a> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'login' %}"> Login </a> </li>
+                        {% elif request.path == "/login/" %}
+                            <li class="nav-item"> <b> <a class="nav-link" style="color: white"> Login </a> </b> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'signup' %}"> Sign Up </a> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'home' %}"> Home </a> </li>
+                        {% elif request.path == "/signup/" %}
+                            <li class="nav-item"> <b> <a class="nav-link" style="color: white"> Sign Up </a> </b> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'login' %}"> Login </a> </li>
+                            <li class="nav-item"> <a class="nav-link nav-a" href="{% url 'home' %}"> Home </a> </li>
+                        {% endif %}
+                    </ul>
+                    {% endif %}
+
+                    <ul class="navbar-nav" style = "margin-left: auto;">
+                        <li class="nav-item"> <a class="nav-link nav-a" href = "{% url 'donate' %}" style="color: white;"> Donate </a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-a" href = "{% url 'calendar' %}" style="color: white;"> Events </a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-a" href = "{% url 'support' %}" style="color: white;"> Find Food </a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-a" href = "{% url 'my_enrollments' %}" style="color: white;"> Enrollments </a> </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    {% if request.path != "/" %}
+        <div class = "container">
+    {% else %}
+        <div>
+    {% endif %}
+
+    {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html> 
